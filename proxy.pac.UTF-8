@@ -1,0 +1,46 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2821
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 function FindProxyForURL(url, host) \{\
+  // List of domains to send through the proxy\
+  var proxyDomains = [\
+    "youtube.com",\
+    "youtu.be",\
+    "netflix.com",\
+    "nflxvideo.net",\
+    "twitch.tv",\
+    "discord.com",\
+    "discordapp.com",\
+    "tiktok.com",\
+    "spotify.com",\
+    "primevideo.com",\
+    "hulu.com",\
+    "callofduty.com",\
+    "codm.gameloft.com",\
+    "actmobile.com"\
+  ];\
+\
+  // send listed domains through proxy; fallback to DIRECT\
+  for (var i = 0; i < proxyDomains.length; i++) \{\
+    if (dnsDomainIs(host, proxyDomains[i]) || shExpMatch(host, "*." + proxyDomains[i])) \{\
+      // Smartproxy US endpoint\
+      return "PROXY us.smartproxy.com:10000; DIRECT";\
+    \}\
+  \}\
+\
+  // Bypass proxy for local addresses / private LAN\
+  if (isPlainHostName(host) ||\
+      isInNet(host, "10.0.0.0", "255.0.0.0") ||\
+      isInNet(host, "192.168.0.0", "255.255.0.0") ||\
+      isInNet(host, "172.16.0.0", "255.240.0.0")) \{\
+    return "DIRECT";\
+  \}\
+\
+  // Everything else direct\
+  return "DIRECT";\
+\}\
+}
